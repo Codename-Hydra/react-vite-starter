@@ -26,12 +26,12 @@ export const BRAND_CONFIG = {
     {
       label: "Instagram",
       handle: "@inspired27",
-      href: "https://www.instagram.com/inspired27",
+      href: "https://instagram.com/inspired27",
     },
     {
       label: "TikTok",
-      handle: "@inspired27official",
-      href: "https://www.tiktok.com/@inspired27official",
+      handle: "@inspired27store",
+      href: "https://tiktok.com/@inspired27store",
     },
     {
       label: "Facebook",

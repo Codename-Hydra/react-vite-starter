@@ -22,6 +22,8 @@ function scrollToSection(id: string) {
   const el = document.getElementById(id);
   if (el) {
     el.scrollIntoView({ behavior: "smooth", block: "start" });
+  } else if (typeof window !== "undefined" && window.location.pathname !== "/") {
+    window.location.href = `/#${id}`;
   } else {
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
@@ -109,6 +111,10 @@ export function SiteHeader() {
   const handleSectionLink = (sectionId: string) => {
     setIsMegaOpen(false);
     setIsMobileMenuOpen(false);
+    if (typeof window !== "undefined" && window.location.pathname !== "/") {
+      window.location.href = sectionId === "top" ? "/" : `/#${sectionId}`;
+      return;
+    }
     if (sectionId === "top") {
       window.scrollTo({ top: 0, behavior: "smooth" });
       return;
@@ -263,6 +269,13 @@ export function SiteHeader() {
             >
               {copy.nav.stores}
             </a>
+
+            <a
+              href="/press"
+              className="px-3.5 py-2 text-xs font-bold uppercase tracking-[0.08em] text-cream/85 transition-colors hover:text-terracotta"
+            >
+              Blog / Press
+            </a>
           </nav>
 
           {/* Right: Utilities */}
@@ -400,6 +413,13 @@ export function SiteHeader() {
                 >
                   <span>{copy.nav.stores}</span>
                 </button>
+                <a
+                  href="/press"
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="flex w-full items-center justify-between px-3 py-3 text-left font-display text-sm font-bold uppercase tracking-[0.06em] text-terracotta transition-colors hover:bg-sand"
+                >
+                  <span>Blog / Press</span>
+                </a>
               </nav>
 
               <div className="mt-6 border-t border-border pt-6">

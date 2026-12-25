@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from "react";
-import { ArrowRight, ExternalLink, Mail, MapPin } from "lucide-react";
+import { ArrowRight, ExternalLink, Mail, MapPin, Phone } from "lucide-react";
 import { toast } from "sonner";
-import { BRAND_CONFIG_EXTENDED } from "@/config/brandConfig";
+import { BRAND_CONFIG_EXTENDED, buildStorePhoneUrl } from "@/config/brandConfig";
 import { BRAND_CONFIG, MEGA_MENU_GROUPS } from "@/data/brand";
 import { UI_COPY } from "@/data/i18n";
 import { useStore } from "@/context/StoreContext";
@@ -112,12 +112,29 @@ export function SiteFooter() {
                 ))}
               </ul>
               <div className="flex items-center gap-2 pt-1 text-xs text-muted-foreground">
+                <Phone className="h-3.5 w-3.5 shrink-0 text-terracotta" aria-hidden="true" />
+                <a
+                  href={buildStorePhoneUrl().href}
+                  className="font-semibold text-foreground transition-colors hover:text-terracotta"
+                >
+                  {BRAND_CONFIG_EXTENDED.officialStorePhone}
+                </a>
+              </div>
+              <div className="flex items-center gap-2 text-xs text-muted-foreground">
                 <Mail className="h-3.5 w-3.5 shrink-0 text-foreground" aria-hidden="true" />
                 <a
                   href={`mailto:${BRAND_CONFIG.email}`}
                   className="transition-colors hover:text-foreground"
                 >
                   {BRAND_CONFIG.email}
+                </a>
+              </div>
+              <div className="pt-1">
+                <a
+                  href="/press"
+                  className="text-xs font-bold uppercase tracking-[0.1em] text-terracotta transition-colors hover:text-foreground"
+                >
+                  Blog / Press & Media Kit →
                 </a>
               </div>
             </div>

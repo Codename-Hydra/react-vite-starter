@@ -1,4 +1,11 @@
-import { CheckCircle2, Layers, ShieldCheck, Sparkles } from "lucide-react";
+import {
+  CheckCircle2,
+  Layers,
+  Quote,
+  ShieldCheck,
+  Sparkles,
+} from "lucide-react";
+import { BRAND_CONFIG_EXTENDED } from "@/config/brandConfig";
 import { CRAFTSMANSHIP_PILLARS } from "@/data/brand";
 import { UI_COPY } from "@/data/i18n";
 import { useStore } from "@/context/StoreContext";
@@ -23,6 +30,16 @@ function PillarIcon({
 export function CraftsmanshipSection() {
   const { language } = useStore();
   const copy = UI_COPY[language].craft;
+
+  const qcQuote =
+    language === "id"
+      ? "Setiap potong produk yang keluar ke pelanggan selalu melewati pengecekan tim quality control kami — mulai dari kerapian jahitan, pembersihan sisa benang, hingga memastikan produk bebas cacat sebelum dirilis."
+      : "Every piece reaching our customers goes through our quality control team — checking stitch neatness, trimming excess threads, and ensuring each garment is defect-free before release.";
+
+  const qcBadgeLabel =
+    language === "id"
+      ? "Standar Quality Control"
+      : "Quality Control Standard";
 
   return (
     <section
@@ -83,6 +100,35 @@ export function CraftsmanshipSection() {
             );
           })}
         </div>
+
+        {/* Editorial QC Pull-Quote — Kuncoro, Wakil Manager Inspired27 */}
+        <figure className="mt-10 border border-foreground bg-forest-deep p-6 text-cream sm:p-10">
+          <div className="grid items-center gap-6 lg:grid-cols-12">
+            <div className="lg:col-span-8">
+              <div className="inline-flex items-center gap-2 border border-cream/20 bg-forest px-3 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-terracotta">
+                <Quote className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>{qcBadgeLabel}</span>
+              </div>
+              <blockquote className="mt-4 font-display text-lg font-bold leading-relaxed text-cream sm:text-2xl sm:leading-snug">
+                “{qcQuote}”
+              </blockquote>
+            </div>
+
+            <figcaption className="border-t border-cream/15 pt-5 lg:col-span-4 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
+              <p className="font-display text-lg font-extrabold uppercase tracking-wide text-cream">
+                {BRAND_CONFIG_EXTENDED.spokespersonName}
+              </p>
+              <p className="mt-1 text-xs font-semibold uppercase tracking-[0.12em] text-terracotta">
+                {BRAND_CONFIG_EXTENDED.spokespersonRole}
+              </p>
+              <p className="mt-3 text-xs leading-relaxed text-cream/70">
+                {language === "id"
+                  ? "Setiap rilisan melalui inspeksi jahitan, sisa benang, dan kelayakan fisik sebelum sampai ke toko maupun tangan pelanggan."
+                  : "Every release passes stitch, thread-finish, and physical inspection before reaching our stores and customers."}
+              </p>
+            </figcaption>
+          </div>
+        </figure>
       </div>
     </section>
   );

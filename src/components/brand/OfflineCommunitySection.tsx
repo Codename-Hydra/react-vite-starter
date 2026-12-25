@@ -4,12 +4,14 @@ import {
   Instagram,
   MapPin,
   MessageCircle,
+  Phone,
   ShoppingBag,
   Store,
 } from "lucide-react";
 import { toast } from "sonner";
 import {
   BRAND_CONFIG_EXTENDED,
+  buildStorePhoneUrl,
   buildWhatsappUrl,
   type MarketplaceConfig,
 } from "@/config/brandConfig";
@@ -40,6 +42,7 @@ export function OfflineCommunitySection() {
       ? "Jam buka & link Maps menyusul — hubungi admin"
       : "Opening hours & Maps link coming soon — contact admin";
 
+  const storePhone = buildStorePhoneUrl();
   const whatsappUrl = buildWhatsappUrl(
     language === "id"
       ? "Halo admin inspired27, saya ingin tanya info stok, ukuran, dan alamat cabang Malang."
@@ -259,14 +262,35 @@ export function OfflineCommunitySection() {
                   ? "Tim admin siap membantu konfirmasi ketersediaan item di cabang Malang maupun panduan ukuran (cm) sebelum kamu memesan."
                   : "Our team can help confirm Malang store availability and exact cm sizing before you place an order."}
               </p>
-              <Button
-                variant="terracotta"
-                className="mt-5 w-full justify-center"
-                onClick={handleWhatsappClick}
-              >
-                <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                <span>{BRAND_CONFIG_EXTENDED.whatsappDisplayLabel}</span>
-              </Button>
+              <div className="mt-5 space-y-2.5">
+                <a
+                  href={storePhone.href}
+                  className="flex w-full items-center justify-center gap-2 border border-cream/30 bg-forest px-4 py-2.5 text-xs font-bold uppercase tracking-[0.08em] text-cream transition-colors hover:border-cream hover:bg-cream hover:text-forest-deep"
+                >
+                  <Phone className="h-4 w-4" aria-hidden="true" />
+                  <span>
+                    {language === "id" ? "Telepon Toko:" : "Store Phone:"}{" "}
+                    {BRAND_CONFIG_EXTENDED.officialStorePhone}
+                  </span>
+                </a>
+                <Button
+                  variant="terracotta"
+                  className="w-full justify-center"
+                  onClick={handleWhatsappClick}
+                >
+                  <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                  <span>{BRAND_CONFIG_EXTENDED.whatsappDisplayLabel}</span>
+                </Button>
+                <p className="pt-1 text-center text-[11px] text-cream/60">
+                  {language === "id" ? "Kebutuhan pers & media?" : "Press or media inquiry?"}{" "}
+                  <a
+                    href="/press"
+                    className="font-semibold text-terracotta underline-offset-2 hover:underline"
+                  >
+                    {language === "id" ? "Buka Press & Newsroom" : "Open Press & Newsroom"}
+                  </a>
+                </p>
+              </div>
             </div>
           </div>
         </div>
