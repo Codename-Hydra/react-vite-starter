@@ -16,7 +16,7 @@ export interface BranchConfig {
 }
 
 export interface MarketplaceConfig {
-  id: "shopee" | "tokopedia" | "instagram" | "tiktok";
+  id: "instagram" | "tiktok";
   label: string;
   handleOrFollowers: string;
   url: string | null;
@@ -99,51 +99,45 @@ export const BRAND_CONFIG_EXTENDED = {
     targetSectionId: "offline-stores",
   },
 
-  /** 3 Malang Branches */
+  /** 3 Malang Branches — verified full street addresses */
   branches: [
     {
       id: "soekarno-hatta",
-      name: "Cabang Soekarno Hatta",
+      name: "Cabang Soekarno Hatta (Pusat)",
       status: "verified",
-      address: "Soekarno Hatta No. D-511, Malang, Jawa Timur 65141",
+      address:
+        "Jl. Soekarno Hatta No. D-511, Mojolangu, Kec. Lowokwaru, Kota Malang, Jawa Timur 65141",
       hours: null, // [NEEDS INPUT: jam operasional]
-      mapsUrl: null, // [NEEDS INPUT: Google Maps URL]
-      note: "Alamat tercatat pada situs resmi inspired27.com.",
+      mapsUrl:
+        "https://www.google.com/maps/search/?api=1&query=Jl.+Soekarno+Hatta+No.+D-511,+Mojolangu,+Lowokwaru,+Kota+Malang,+Jawa+Timur+65141",
+      note: "Store utama Inspired27.",
     },
     {
       id: "kendalsari",
-      name: "Cabang Kendalsari",
-      status: "needs_input",
-      address: "Area Kendalsari, Malang (alamat lengkap & jam buka menyusul)",
+      name: "Cabang Kendalsari (2nd Store)",
+      status: "verified",
+      address:
+        "Jl. Kendalsari 1 No. IIA, Tulusrejo, Kec. Lowokwaru, Kota Malang, Jawa Timur 65141",
       hours: null, // [NEEDS INPUT: jam operasional]
-      mapsUrl: null, // [NEEDS INPUT: Google Maps URL]
-      note: "Konfirmasi detail alamat & jam buka cabang.",
+      mapsUrl:
+        "https://www.google.com/maps/search/?api=1&query=Jl.+Kendalsari+1+No.+IIA,+Tulusrejo,+Lowokwaru,+Kota+Malang,+Jawa+Timur+65141",
+      note: "Lokasi observasi lapangan proposal [Hal. 4].",
     },
     {
       id: "singosari",
-      name: "Cabang Singosari",
-      status: "needs_input",
-      address: "Area Singosari, Malang (alamat lengkap & jam buka menyusul)",
+      name: "Cabang Singosari (Inspired Garage)",
+      status: "verified",
+      address:
+        "Jl. Raya Ardimulyo No. 27, Karangjati, Kec. Singosari, Kabupaten Malang, Jawa Timur 65153",
       hours: null, // [NEEDS INPUT: jam operasional]
-      mapsUrl: null, // [NEEDS INPUT: Google Maps URL]
-      note: "Lokasi Promo Tahun Baru 2 Jan 2027.",
+      mapsUrl:
+        "https://www.google.com/maps/search/?api=1&query=Jl.+Raya+Ardimulyo+No.+27,+Karangjati,+Singosari,+Kabupaten+Malang,+Jawa+Timur+65153",
+      note: "Lokasi Promo Tahun Baru 2 Jan 2027 [Hal. 26].",
     },
   ] as BranchConfig[],
 
-  /** Official Marketplace & Social Channels */
+  /** Official Social Channels */
   channels: [
-    {
-      id: "shopee",
-      label: "Shopee Official",
-      handleOrFollowers: "181,2 rb Followers",
-      url: null, // [NEEDS INPUT: URL toko Shopee resmi]
-    },
-    {
-      id: "tokopedia",
-      label: "Tokopedia Official",
-      handleOrFollowers: "Official Store",
-      url: null, // [NEEDS INPUT: URL toko Tokopedia resmi]
-    },
     {
       id: "instagram",
       label: "Instagram",

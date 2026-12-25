@@ -44,8 +44,8 @@ export const BRAND_CONFIG = {
 export const CREDIBILITY_METRICS = [
   { value: "Sejak 2003", labelId: "Lahir di Kota Malang", labelEn: "Born in Malang" },
   { value: "3 Cabang", labelId: "Hadir di Malang Raya", labelEn: "Malang Stores" },
-  { value: "181,2 rb", labelId: "Followers Shopee", labelEn: "Shopee Followers" },
   { value: "147 rb", labelId: "Followers Instagram", labelEn: "Instagram Followers" },
+  { value: "21,4 rb", labelId: "Followers TikTok", labelEn: "TikTok Followers" },
   { value: "76,2%", labelId: "Pelanggan Repeat Order", labelEn: "Repeat Customers" },
 ] as const;
 

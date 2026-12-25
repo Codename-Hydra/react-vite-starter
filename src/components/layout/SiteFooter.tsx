@@ -104,9 +104,9 @@ export function SiteFooter() {
                       <strong className="font-semibold text-foreground">
                         {branch.name}
                       </strong>
-                      {branch.id === "soekarno-hatta"
-                        ? " — Soekarno Hatta No. D-511"
-                        : null}
+                      <span className="block text-[11px] leading-snug text-muted-foreground">
+                        {branch.address}
+                      </span>
                     </span>
                   </li>
                 ))}

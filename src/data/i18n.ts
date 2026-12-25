@@ -253,9 +253,9 @@ export const UI_COPY: Record<Language, UiCopy> = {
     offline: {
       eyebrow: "Offline & Online",
       title: "KUNJUNGI TOKO & KANAL RESMI",
-      subtitle: "Belanja langsung di 3 cabang Malang atau melalui marketplace dan media sosial resmi Inspired27.",
+      subtitle: "Belanja langsung di 3 cabang Malang atau melalui kanal media sosial resmi Inspired27.",
       branchesTitle: "3 Cabang di Malang",
-      channelsTitle: "Marketplace & Sosial Resmi",
+      channelsTitle: "Kanal Sosial Resmi",
       ugcEyebrow: "Komunitas",
       ugcTitle: "#DariMalangUntukStylemu",
       ugcSubtitle: "Gaya harian dari komunitas Malang dan seluruh Indonesia.",
@@ -269,7 +269,7 @@ export const UI_COPY: Record<Language, UiCopy> = {
       stats: [
         { value: "2003", label: "Berdiri di Malang" },
         { value: "3 Cabang", label: "Toko Malang Raya" },
-        { value: "181,2 rb", label: "Followers Shopee" },
+        { value: "147 rb", label: "Followers Instagram" },
       ],
     },
     search: {
@@ -427,9 +427,9 @@ export const UI_COPY: Record<Language, UiCopy> = {
     offline: {
       eyebrow: "Offline & Online",
       title: "STORES & OFFICIAL CHANNELS",
-      subtitle: "Visit our 3 Malang branches or shop through official marketplaces and social channels.",
+      subtitle: "Visit our 3 Malang branches or connect through official Inspired27 social channels.",
       branchesTitle: "3 Malang Branches",
-      channelsTitle: "Official Marketplaces & Social",
+      channelsTitle: "Official Social Channels",
       ugcEyebrow: "Community",
       ugcTitle: "#DariMalangUntukStylemu",
       ugcSubtitle: "Everyday looks shared across Malang and Indonesia.",
@@ -443,7 +443,7 @@ export const UI_COPY: Record<Language, UiCopy> = {
       stats: [
         { value: "2003", label: "Founded in Malang" },
         { value: "3 Stores", label: "Malang Branches" },
-        { value: "181.2K", label: "Shopee Followers" },
+        { value: "147K", label: "Instagram Followers" },
       ],
     },
     search: {

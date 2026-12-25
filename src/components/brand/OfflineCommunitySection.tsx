@@ -5,7 +5,6 @@ import {
   MapPin,
   MessageCircle,
   Phone,
-  ShoppingBag,
   Store,
 } from "lucide-react";
 import { toast } from "sonner";
@@ -27,9 +26,6 @@ function ChannelIcon({ id }: { id: MarketplaceConfig["id"] }) {
       return <Instagram className="h-4 w-4" aria-hidden="true" />;
     case "tiktok":
       return <Store className="h-4 w-4" aria-hidden="true" />;
-    case "shopee":
-    case "tokopedia":
-      return <ShoppingBag className="h-4 w-4" aria-hidden="true" />;
   }
 }
 
