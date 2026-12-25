@@ -5,6 +5,8 @@ import { CraftsmanshipSection } from "@/components/brand/CraftsmanshipSection";
 import { StyleLookbookSection } from "@/components/brand/StyleLookbookSection";
 import { BrandHeritageSection } from "@/components/brand/BrandHeritageSection";
 import { OfflineCommunitySection } from "@/components/brand/OfflineCommunitySection";
+import { PressReleaseSection } from "@/components/editorial/PressReleaseSection";
+import { PesoStrategySection } from "@/components/editorial/PesoStrategySection";
 import { AnnouncementMarquee } from "@/components/layout/AnnouncementMarquee";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SearchDrawer } from "@/components/layout/SearchDrawer";
@@ -110,6 +112,12 @@ function Index() {
 
         {/* 12. Flash Sale repositioned below core Brand & Product showcase */}
         <FlashSaleSection />
+
+        {/* 13. Dedicated Standalone Press Release Section (#press-release) */}
+        <PressReleaseSection />
+
+        {/* 14. Dedicated Standalone PESO Media Strategy Section (#strategi-peso) */}
+        <PesoStrategySection />
       </main>
 
       <SiteFooter />

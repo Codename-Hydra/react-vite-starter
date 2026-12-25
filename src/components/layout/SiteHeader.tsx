@@ -271,10 +271,25 @@ export function SiteHeader() {
             </a>
 
             <a
-              href="/press"
-              className="px-3.5 py-2 text-xs font-bold uppercase tracking-[0.08em] text-cream/85 transition-colors hover:text-terracotta"
+              href="#press-release"
+              onClick={(event) => {
+                event.preventDefault();
+                handleSectionLink("press-release");
+              }}
+              className="px-2.5 py-2 text-xs font-bold uppercase tracking-[0.06em] text-cream/85 transition-colors hover:text-terracotta whitespace-nowrap"
             >
-              Blog / Press
+              Press Release
+            </a>
+
+            <a
+              href="#strategi-peso"
+              onClick={(event) => {
+                event.preventDefault();
+                handleSectionLink("strategi-peso");
+              }}
+              className="px-2.5 py-2 text-xs font-bold uppercase tracking-[0.06em] text-cream/85 transition-colors hover:text-terracotta whitespace-nowrap"
+            >
+              Strategi PESO
             </a>
           </nav>
 
@@ -412,6 +427,20 @@ export function SiteHeader() {
                   className="flex w-full cursor-pointer items-center justify-between px-3 py-3 text-left font-display text-sm font-bold uppercase tracking-[0.06em] text-foreground transition-colors hover:bg-sand"
                 >
                   <span>{copy.nav.stores}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleSectionLink("press-release")}
+                  className="flex w-full cursor-pointer items-center justify-between px-3 py-3 text-left font-display text-sm font-bold uppercase tracking-[0.06em] text-foreground transition-colors hover:bg-sand"
+                >
+                  <span>Press Release</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleSectionLink("strategi-peso")}
+                  className="flex w-full cursor-pointer items-center justify-between px-3 py-3 text-left font-display text-sm font-bold uppercase tracking-[0.06em] text-foreground transition-colors hover:bg-sand"
+                >
+                  <span>Strategi PESO</span>
                 </button>
                 <a
                   href="/press"

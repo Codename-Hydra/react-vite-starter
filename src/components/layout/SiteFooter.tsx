@@ -129,12 +129,32 @@ export function SiteFooter() {
                   {BRAND_CONFIG.email}
                 </a>
               </div>
-              <div className="pt-1">
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 pt-1">
+                <a
+                  href="#press-release"
+                  onClick={(event) => {
+                    event.preventDefault();
+                    handleSectionClick("press-release");
+                  }}
+                  className="text-xs font-bold uppercase tracking-[0.1em] text-foreground transition-colors hover:text-terracotta"
+                >
+                  Press Release
+                </a>
+                <a
+                  href="#strategi-peso"
+                  onClick={(event) => {
+                    event.preventDefault();
+                    handleSectionClick("strategi-peso");
+                  }}
+                  className="text-xs font-bold uppercase tracking-[0.1em] text-foreground transition-colors hover:text-terracotta"
+                >
+                  Strategi PESO
+                </a>
                 <a
                   href="/press"
                   className="text-xs font-bold uppercase tracking-[0.1em] text-terracotta transition-colors hover:text-foreground"
                 >
-                  Blog / Press & Media Kit →
+                  Newsroom →
                 </a>
               </div>
             </div>
