@@ -34,7 +34,7 @@ export function CategoryShowcase() {
                   .getElementById("new-in")
                   ?.scrollIntoView({ behavior: "smooth" });
               }}
-              className="group relative flex aspect-[3/4] w-full flex-col justify-between overflow-hidden rounded-3xl border border-cream/10 text-left transition-transform duration-300 hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-kraft"
+              className="group relative flex aspect-[3/4] w-full flex-col justify-between overflow-hidden rounded-none border border-cream/15 bg-[#101010] text-left transition-all duration-300 hover:-translate-y-1 hover:border-cream/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-kraft"
             >
               {/* Visual backdrop */}
               <div className="absolute inset-0">
@@ -42,20 +42,20 @@ export function CategoryShowcase() {
                   silhouette={tile.silhouette}
                   bgFrom={tile.bgFrom}
                   bgTo={tile.bgTo}
-                  ink="#142d1b"
+                  ink="#ebe9e2"
                   imageUrl={tile.imageUrl}
                   className="transition-transform duration-500 group-hover:scale-105"
                 />
                 {/* Subtle dark scrim for crisp cream text legibility */}
                 <div
-                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0d1f12]/90 via-[#0d1f12]/25 to-transparent"
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#101010]/92 via-[#101010]/30 to-transparent"
                   aria-hidden="true"
                 />
               </div>
 
-              {/* Top count pill */}
+              {/* Top count badge */}
               <div className="relative z-10 p-5">
-                <span className="inline-flex rounded-full border border-cream/25 bg-forest-deep/75 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-cream backdrop-blur-sm">
+                <span className="inline-flex rounded-none border border-cream/25 bg-[#101010]/80 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-cream backdrop-blur-sm">
                   {tile.countLabel}
                 </span>
               </div>
@@ -63,12 +63,12 @@ export function CategoryShowcase() {
               {/* Bottom caption + arrow */}
               <div className="relative z-10 flex items-end justify-between gap-3 p-5">
                 <div>
-                  <h3 className="font-display text-2xl font-extrabold leading-tight text-cream">
+                  <h3 className="font-display text-2xl font-extrabold leading-tight tracking-tight text-cream">
                     {tile.title}
                   </h3>
                   <p className="mt-1 text-xs text-cream/80">{tile.subtitle}</p>
                 </div>
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-cream text-forest-deep transition-transform duration-300 group-hover:rotate-12 group-hover:scale-105">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-none bg-cream text-forest-deep transition-all duration-300 group-hover:bg-terracotta group-hover:text-cream">
                   <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                 </span>
               </div>

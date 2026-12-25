@@ -37,7 +37,10 @@ export function FlashSaleSection() {
   const flashProducts = PRODUCTS.filter((product) => product.isFlashSale);
 
   return (
-    <section id="flash-sale" className="bg-sand py-20 lg:py-28">
+    <section
+      id="flash-sale"
+      className="border-t border-border bg-sand py-16 lg:py-24"
+    >
       <div className="container">
         <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
           <div>
@@ -45,7 +48,7 @@ export function FlashSaleSection() {
               <Zap className="h-3.5 w-3.5 fill-terracotta" aria-hidden="true" />
               <span>{copy.flashSale.eyebrow}</span>
             </p>
-            <h2 className="mt-2 font-display text-3xl font-extrabold tracking-tight text-foreground sm:text-5xl">
+            <h2 className="mt-2 font-display text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl lg:text-5xl">
               {copy.flashSale.title}
             </h2>
             <p className="mt-3 max-w-xl text-sm text-muted-foreground sm:text-base">
@@ -54,13 +57,17 @@ export function FlashSaleSection() {
           </div>
 
           {isExpired ? (
-            <div className="inline-flex self-start items-center gap-2 rounded-full border border-terracotta/40 bg-card px-5 py-2 text-xs font-bold uppercase tracking-wider text-terracotta sm:self-auto">
+            <div className="inline-flex self-start items-center gap-2 rounded-none border border-terracotta/40 bg-card px-4 py-2 text-xs font-bold uppercase tracking-[0.12em] text-terracotta sm:self-auto">
               <Clock className="h-4 w-4" aria-hidden="true" />
-              <span>Next drop soon</span>
+              <span>
+                {language === "id"
+                  ? "Promo berikutnya segera hadir"
+                  : "Next drop soon"}
+              </span>
             </div>
           ) : (
             <div
-              className="inline-flex self-start items-center gap-2.5 rounded-full bg-forest-deep px-5 py-2 text-cream shadow-sm tabular-nums sm:self-auto"
+              className="inline-flex self-start items-center gap-2.5 rounded-none border border-forest-deep bg-forest-deep px-4 py-2.5 text-cream tabular-nums sm:self-auto"
               aria-live="polite"
             >
               <Clock className="h-4 w-4 text-kraft" aria-hidden="true" />

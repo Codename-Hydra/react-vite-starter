@@ -17,31 +17,15 @@ import { cn, formatIdr } from "@/lib/utils";
 
 const AUTO_ROTATE_MS = 6000;
 const CATEGORY_TARGETS = new Set<string>([
-  "tops",
+  "outer",
+  "kemeja",
+  "kaos",
   "bottoms",
-  "footwear",
   "bags",
   "accessories",
+  "limited",
   "all",
 ]);
-
-function WavyUnderline() {
-  return (
-    <svg
-      viewBox="0 0 260 16"
-      fill="none"
-      className="mt-1 h-3.5 w-full max-w-[290px] text-terracotta"
-      aria-hidden="true"
-    >
-      <path
-        d="M3 10.5C28 3.5 52 14.5 79 8.5C106 2.5 130 14 157 8C184 2 208 13.5 235 7.5C244 5.5 251 6.5 257 8.5"
-        stroke="currentColor"
-        strokeWidth="4"
-        strokeLinecap="round"
-      />
-    </svg>
-  );
-}
 
 export function HeroCarousel() {
   const { language, setActiveCategory, openQuickView } = useStore();
@@ -87,11 +71,13 @@ export function HeroCarousel() {
     }
   };
 
+  const heroImageUrl = slide.imageUrl ?? featuredProduct?.imageUrl;
+
   return (
     <section
       className="relative overflow-hidden bg-forest-deep py-10 text-cream lg:py-16"
       aria-roledescription="carousel"
-      aria-label="Featured seasonal drops"
+      aria-label={language === "id" ? "Sorotan koleksi utama" : "Featured seasonal drops"}
     >
       <div className="container">
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
@@ -102,15 +88,18 @@ export function HeroCarousel() {
               <span>{slide.eyebrow}</span>
             </div>
 
-            <h1 className="mt-6 font-display text-[2.75rem] font-extrabold uppercase leading-[0.95] tracking-[-0.03em] text-cream sm:text-6xl lg:text-[4.5rem]">
+            <h1 className="mt-6 font-display text-[2.65rem] font-extrabold uppercase leading-[0.96] tracking-[-0.03em] text-cream sm:text-6xl lg:text-[4.4rem]">
               <span className="block">{slide.titleLead}</span>
-              <span className="relative inline-block text-terracotta">
+              <span className="relative mt-1 inline-block text-terracotta">
                 {slide.titleHighlight}
-                <WavyUnderline />
+                <span
+                  className="mt-2 block h-1.5 w-24 bg-terracotta sm:w-32"
+                  aria-hidden="true"
+                />
               </span>
             </h1>
 
-            <p className="mt-6 max-w-xl text-base leading-relaxed text-cream/75 sm:text-lg">
+            <p className="mt-5 max-w-xl text-base leading-relaxed text-cream/75 sm:text-lg">
               {slide.subtitle}
             </p>
 
@@ -139,7 +128,7 @@ export function HeroCarousel() {
                   type="button"
                   onClick={handlePrev}
                   aria-label={copy.hero.prevSlide}
-                  className="flex h-9 w-9 items-center justify-center border border-cream/25 text-cream transition-colors hover:border-terracotta hover:bg-terracotta"
+                  className="flex h-9 w-9 cursor-pointer items-center justify-center border border-cream/25 text-cream transition-colors hover:border-terracotta hover:bg-terracotta"
                 >
                   <ChevronLeft className="h-4 w-4" />
                 </button>
@@ -147,7 +136,7 @@ export function HeroCarousel() {
                   type="button"
                   onClick={handleNext}
                   aria-label={copy.hero.nextSlide}
-                  className="flex h-9 w-9 items-center justify-center border border-cream/25 text-cream transition-colors hover:border-terracotta hover:bg-terracotta"
+                  className="flex h-9 w-9 cursor-pointer items-center justify-center border border-cream/25 text-cream transition-colors hover:border-terracotta hover:bg-terracotta"
                 >
                   <ChevronRight className="h-4 w-4" />
                 </button>
@@ -155,7 +144,7 @@ export function HeroCarousel() {
                   type="button"
                   onClick={() => setIsPlaying((prev) => !prev)}
                   aria-label={isPlaying ? "Pause slideshow" : "Play slideshow"}
-                  className="flex h-9 w-9 items-center justify-center border border-cream/25 text-cream transition-colors hover:border-terracotta hover:bg-terracotta"
+                  className="flex h-9 w-9 cursor-pointer items-center justify-center border border-cream/25 text-cream transition-colors hover:border-terracotta hover:bg-terracotta"
                 >
                   {isPlaying ? (
                     <Pause className="h-3.5 w-3.5" />
@@ -174,10 +163,10 @@ export function HeroCarousel() {
                       type="button"
                       role="tab"
                       aria-selected={isActive}
-                      aria-label={`Slide ${idx + 1}: ${item.titleHighlight}`}
+                      aria-label={`Slide ${idx + 1}: ${item.titleLead} ${item.titleHighlight}`}
                       onClick={() => setActiveIndex(idx)}
                       className={cn(
-                        "flex h-7 items-center justify-center text-[11px] font-bold transition-all tabular-nums",
+                        "flex h-7 cursor-pointer items-center justify-center text-[11px] font-bold transition-all tabular-nums",
                         isActive
                           ? "bg-terracotta px-3 text-cream"
                           : "w-7 border border-cream/25 text-cream/70 hover:border-cream hover:text-cream"
@@ -209,15 +198,27 @@ export function HeroCarousel() {
 
           {/* Right column: showcase visual frame */}
           <div className="lg:col-span-6">
-            <div className="relative min-h-[380px] overflow-hidden border border-cream/15 sm:min-h-[460px] lg:min-h-[520px]">
-              <PlaceholderVisual
-                silhouette={featuredProduct?.silhouette ?? "sneaker"}
-                bgFrom={slide.bgFrom}
-                bgTo={slide.bgTo}
-                ink={featuredColorway?.ink ?? "#101010"}
-                label={featuredProduct?.name ?? slide.titleHighlight}
-                imageUrl={slide.imageUrl ?? featuredProduct?.imageUrl}
-                className="min-h-[380px] sm:min-h-[460px] lg:min-h-[520px]"
+            <div className="relative h-[380px] overflow-hidden border border-cream/15 bg-forest sm:h-[460px] lg:h-[520px]">
+              {heroImageUrl ? (
+                <img
+                  src={heroImageUrl}
+                  alt={featuredProduct?.name ?? `${slide.titleLead} ${slide.titleHighlight}`}
+                  className="h-full w-full object-cover"
+                />
+              ) : (
+                <PlaceholderVisual
+                  silhouette={featuredProduct?.silhouette ?? "jacket"}
+                  bgFrom={slide.bgFrom}
+                  bgTo={slide.bgTo}
+                  ink={featuredColorway?.ink ?? "#101010"}
+                  label={featuredProduct?.name ?? slide.titleHighlight}
+                  className="h-full w-full"
+                />
+              )}
+
+              <div
+                className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-forest-deep/75 to-transparent"
+                aria-hidden="true"
               />
 
               {/* Top-left badge */}
@@ -235,7 +236,7 @@ export function HeroCarousel() {
                 <button
                   type="button"
                   onClick={() => openQuickView(featuredProduct)}
-                  className="animate-float group absolute bottom-5 left-5 flex max-w-[260px] items-center gap-3 border border-foreground/20 bg-card p-3 text-left shadow-xl transition-shadow hover:shadow-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:bottom-6 sm:left-6"
+                  className="group absolute bottom-4 left-4 flex max-w-[270px] cursor-pointer items-center gap-3 border border-foreground/20 bg-card p-3 text-left shadow-xl transition-colors hover:border-terracotta focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:bottom-5 sm:left-5"
                 >
                   <div className="h-14 w-14 shrink-0 overflow-hidden border border-border">
                     <PlaceholderVisual
@@ -247,10 +248,10 @@ export function HeroCarousel() {
                     />
                   </div>
                   <div className="min-w-0 flex-1">
-                    <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-terracotta">
+                    <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-terracotta">
                       {copy.hero.featuredTag}
                     </p>
-                    <p className="truncate font-display text-sm font-bold text-foreground group-hover:text-forest">
+                    <p className="truncate font-display text-sm font-bold text-foreground group-hover:text-terracotta">
                       {featuredProduct.name}
                     </p>
                     <div className="mt-0.5 flex items-center gap-1.5">

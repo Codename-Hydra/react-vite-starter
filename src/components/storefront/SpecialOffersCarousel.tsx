@@ -14,12 +14,12 @@ function getOfferPalette(offer: SpecialOffer): {
   ink: string;
 } {
   if (offer.bgClass.includes("forest")) {
-    return { bgFrom: "#204028", bgTo: "#142d1b", ink: "#faf5eb" };
+    return { bgFrom: "#242424", bgTo: "#101010", ink: "#ebe9e2" };
   }
   if (offer.bgClass.includes("terracotta")) {
     return { bgFrom: "#c7744c", bgTo: "#9f502d", ink: "#faf5eb" };
   }
-  return { bgFrom: "#f4eadb", bgTo: "#e2d1b9", ink: "#2f2a26" };
+  return { bgFrom: "#f4f2ec", bgTo: "#e4e0d6", ink: "#181818" };
 }
 
 export function SpecialOffersCarousel() {
@@ -43,7 +43,7 @@ export function SpecialOffersCarousel() {
   };
 
   return (
-    <section className="bg-cream texture-dots py-16 lg:py-24">
+    <section className="bg-cream py-16 lg:py-24">
       <div className="container">
         <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
           <div>
@@ -63,6 +63,7 @@ export function SpecialOffersCarousel() {
               type="button"
               variant="icon"
               size="icon"
+              className="rounded-none"
               onClick={() => handleScroll("prev")}
               aria-label="Scroll offers left"
             >
@@ -72,6 +73,7 @@ export function SpecialOffersCarousel() {
               type="button"
               variant="icon"
               size="icon"
+              className="rounded-none"
               onClick={() => handleScroll("next")}
               aria-label="Scroll offers right"
             >
@@ -86,35 +88,37 @@ export function SpecialOffersCarousel() {
         >
           {SPECIAL_OFFERS.map((offer) => {
             const palette = getOfferPalette(offer);
-            const isLightCard = offer.textClass.includes("charcoal");
+            const isLightCard =
+              offer.textClass.includes("charcoal") ||
+              offer.textClass.includes("foreground");
 
             return (
               <article
                 key={offer.id}
                 className={cn(
-                  "relative flex min-h-[260px] w-[86%] shrink-0 snap-start flex-col justify-between overflow-hidden rounded-[28px] border border-border/50 p-7 shadow-sm transition-transform duration-300 hover:-translate-y-1 sm:w-[60%] lg:w-auto",
+                  "relative flex min-h-[260px] w-[86%] shrink-0 snap-start flex-col justify-between overflow-hidden rounded-none border border-border p-7 transition-all duration-300 hover:-translate-y-1 hover:border-foreground sm:w-[60%] lg:w-auto",
                   offer.bgClass,
                   offer.textClass
                 )}
               >
                 {/* Subtle vector artwork positioned on the right */}
-                <div className="pointer-events-none absolute -bottom-8 -right-8 h-52 w-52 opacity-25">
+                <div className="pointer-events-none absolute -bottom-8 -right-8 h-52 w-52 opacity-20">
                   <PlaceholderVisual
                     silhouette={offer.silhouette}
                     bgFrom={palette.bgFrom}
                     bgTo={palette.bgTo}
                     ink={palette.ink}
-                    className="rounded-full"
+                    className="rounded-none"
                   />
                 </div>
 
                 <div className="relative z-10 max-w-[82%]">
                   <span
                     className={cn(
-                      "inline-flex items-center rounded-full px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em]",
+                      "inline-flex items-center rounded-none px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em]",
                       isLightCard
                         ? "bg-forest-deep text-cream"
-                        : "bg-cream/20 text-cream backdrop-blur-sm"
+                        : "border border-cream/25 bg-cream/15 text-cream backdrop-blur-sm"
                     )}
                   >
                     {offer.discountLabel}
@@ -148,6 +152,7 @@ export function SpecialOffersCarousel() {
                     type="button"
                     variant={isLightCard ? "default" : "outlineLight"}
                     size="sm"
+                    className="rounded-none"
                     onClick={() => handleOfferClick(offer)}
                   >
                     <span>{offer.ctaLabel}</span>

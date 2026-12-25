@@ -1,6 +1,24 @@
 export type Language = "id" | "en";
-export type ProductCategory = "tops" | "bottoms" | "footwear" | "bags" | "accessories";
-export type VisualSilhouette = "sneaker" | "tshirt" | "hoodie" | "jacket" | "pants" | "slingbag" | "totebag" | "cap" | "wallet";
+
+export type ProductCategory =
+  | "outer"
+  | "kemeja"
+  | "kaos"
+  | "bottoms"
+  | "bags"
+  | "accessories"
+  | "limited";
+
+export type VisualSilhouette =
+  | "sneaker"
+  | "tshirt"
+  | "hoodie"
+  | "jacket"
+  | "pants"
+  | "slingbag"
+  | "totebag"
+  | "cap"
+  | "wallet";
 
 export interface ProductColorway {
   id: string;
@@ -17,7 +35,7 @@ export interface Product {
   slug: string;
   name: string;
   subtitle: string;
-  category: ProductCategory;
+  category: Exclude<ProductCategory, "limited">;
   silhouette: VisualSilhouette;
   priceIdr: number;
   originalPriceIdr?: number;
@@ -25,10 +43,13 @@ export interface Product {
   isFlashSale?: boolean;
   isNewIn?: boolean;
   isBestSeller?: boolean;
-  rating: number;
-  reviewCount: number;
+  isLimitedEdition?: boolean;
+  stockStatus?: "ready" | "limited";
+  rating?: number | undefined;
+  reviewCount?: number | undefined;
   description: string;
   features: string[];
+  fitNote: string;
   sizes: string[];
   colorways: ProductColorway[];
   badges: string[];
@@ -92,10 +113,23 @@ export interface CategoryTile {
   imageUrl?: string | undefined;
 }
 
-export interface SocialProofEntry {
+export interface HeritageMilestone {
+  year: string;
+  titleId: string;
+  titleEn: string;
+  bodyId: string;
+  bodyEn: string;
+}
+
+export interface LookbookCollection {
   id: string;
-  customer: string;
-  city: string;
-  productId: string;
-  timeAgo: string;
+  tagId: string;
+  tagEn: string;
+  titleId: string;
+  titleEn: string;
+  subtitleId: string;
+  subtitleEn: string;
+  paletteLabels: { name: string; hex: string }[];
+  productIds: string[];
+  imageUrl: string;
 }

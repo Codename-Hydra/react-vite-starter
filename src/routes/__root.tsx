@@ -81,17 +81,17 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "inspired27 — Streetwear & Daily Essentials" },
+      { title: "inspired27 — Dari Malang, Untuk Stylemu" },
       {
         name: "description",
         content:
-          "Inspired27 official storefront — oversize tees, jackets, bottoms, bags, and limited flash sale drops.",
+          "Dari Malang, Untuk Stylemu. Streetwear lokal sejak 2003 dengan koleksi outer, kemeja, kaos oversize, bottoms, dan tas harian.",
       },
-      { property: "og:title", content: "inspired27 — Streetwear & Daily Essentials" },
+      { property: "og:title", content: "inspired27 — Dari Malang, Untuk Stylemu" },
       {
         property: "og:description",
         content:
-          "Shop Inspired27 flash sale up to 65% off, new arrivals, and best-selling streetwear essentials.",
+          "Streetwear kasual asal Malang sejak 2003. Outer, kemeja, kaos oversize, bottoms, dan tas harian.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

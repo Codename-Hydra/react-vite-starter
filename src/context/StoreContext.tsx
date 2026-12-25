@@ -34,7 +34,8 @@ interface StoreProviderProps {
 }
 
 export function StoreProvider({ children }: StoreProviderProps) {
-  const [language, setLanguage] = useState<Language>("en");
+  // Default language is Indonesian ("id") per approved Phase 2 directive
+  const [language, setLanguage] = useState<Language>("id");
   const [activeCategory, setActiveCategory] = useState<CategoryFilter>("all");
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [isSearchOpen, setIsSearchOpen] = useState<boolean>(false);
@@ -42,7 +43,7 @@ export function StoreProvider({ children }: StoreProviderProps) {
   const [quickViewProduct, setQuickViewProduct] = useState<Product | null>(null);
 
   const toggleLanguage = useCallback(() => {
-    setLanguage((prev) => (prev === "en" ? "id" : "en"));
+    setLanguage((prev) => (prev === "id" ? "en" : "id"));
   }, []);
 
   const openQuickView = useCallback((product: Product) => {

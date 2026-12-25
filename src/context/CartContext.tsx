@@ -11,7 +11,7 @@ import { BRAND_CONFIG } from "@/data/brand";
 import { getProductById } from "@/data/products";
 import type { CartItem } from "@/types/store";
 
-const STORAGE_KEY = "arah-kota-cart-v1";
+const STORAGE_KEY = "inspired27-cart-v1";
 
 interface CartContextValue {
   items: CartItem[];

@@ -7,7 +7,13 @@ import { cn, formatIdr } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { PlaceholderVisual } from "@/components/storefront/PlaceholderVisual";
 
-const POPULAR_TERMS = ["canvas", "hoodie", "sling", "cap", "chino"];
+const POPULAR_TERMS = [
+  "vanguard",
+  "oversize",
+  "pinstripe",
+  "slingbag",
+  "reversible",
+];
 
 export function SearchDrawer() {
   const {
@@ -26,11 +32,12 @@ export function SearchDrawer() {
   const categoryChips: { id: CategoryFilter; label: string }[] = useMemo(
     () => [
       { id: "all", label: copy.nav.all },
-      { id: "tops", label: copy.nav.tops },
+      { id: "outer", label: copy.nav.outer },
+      { id: "kemeja", label: copy.nav.kemeja },
+      { id: "kaos", label: copy.nav.kaos },
       { id: "bottoms", label: copy.nav.bottoms },
-      { id: "footwear", label: copy.nav.footwear },
       { id: "bags", label: copy.nav.bags },
-      { id: "accessories", label: copy.nav.accessories },
+      { id: "limited", label: copy.nav.limited },
     ],
     [copy.nav]
   );
@@ -59,7 +66,12 @@ export function SearchDrawer() {
   const filteredProducts = useMemo(() => {
     const query = searchQuery.trim().toLowerCase();
     return PRODUCTS.filter((product) => {
-      if (selectedCategory !== "all" && product.category !== selectedCategory) {
+      if (selectedCategory === "limited") {
+        if (!product.isLimitedEdition) return false;
+      } else if (
+        selectedCategory !== "all" &&
+        product.category !== selectedCategory
+      ) {
         return false;
       }
       if (!query) return true;
@@ -91,13 +103,13 @@ export function SearchDrawer() {
     >
       {/* Backdrop */}
       <div
-        className="absolute inset-0 bg-forest-deep/45 backdrop-blur-sm"
+        className="absolute inset-0 bg-forest-deep/55 backdrop-blur-sm"
         onClick={handleClose}
         aria-hidden="true"
       />
 
       {/* Top Slide Panel */}
-      <div className="relative z-10 max-h-[88vh] w-full overflow-hidden rounded-b-3xl border-b border-border bg-card shadow-2xl">
+      <div className="relative z-10 max-h-[88vh] w-full overflow-hidden rounded-none border-b border-border bg-card shadow-2xl">
         <div className="mx-auto flex max-w-5xl flex-col px-5 pb-6 pt-5 sm:px-8 sm:pt-7">
           {/* Header Row */}
           <div className="mb-4 flex items-center justify-between gap-4">
@@ -107,6 +119,7 @@ export function SearchDrawer() {
             <Button
               variant="icon"
               size="icon"
+              className="rounded-none"
               onClick={handleClose}
               aria-label={copy.search.closeLabel}
             >
@@ -127,7 +140,7 @@ export function SearchDrawer() {
               onChange={(event) => setSearchQuery(event.target.value)}
               placeholder={copy.search.placeholder}
               aria-label={copy.search.placeholder}
-              className="h-12 w-full rounded-full border border-border bg-cream pl-11 pr-11 text-sm text-foreground placeholder:text-muted-foreground focus:border-forest focus:outline-none focus:ring-2 focus:ring-ring/30"
+              className="h-12 w-full rounded-none border border-border bg-cream pl-11 pr-11 text-sm text-foreground placeholder:text-muted-foreground focus:border-foreground focus:outline-none focus:ring-2 focus:ring-ring/30"
             />
             {searchQuery ? (
               <button
@@ -137,7 +150,7 @@ export function SearchDrawer() {
                   inputRef.current?.focus();
                 }}
                 aria-label="Clear search query"
-                className="absolute right-3 inline-flex h-7 w-7 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-sand hover:text-foreground"
+                className="absolute right-3 inline-flex h-7 w-7 items-center justify-center rounded-none text-muted-foreground transition-colors hover:bg-sand hover:text-foreground"
               >
                 <X className="h-3.5 w-3.5" />
               </button>
@@ -154,10 +167,10 @@ export function SearchDrawer() {
                   type="button"
                   onClick={() => setSelectedCategory(chip.id)}
                   className={cn(
-                    "rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors",
+                    "rounded-none px-3.5 py-1.5 text-xs font-bold uppercase tracking-[0.08em] transition-colors",
                     isActive
-                      ? "bg-forest-deep text-cream"
-                      : "border border-border bg-sand/70 text-foreground hover:bg-sand"
+                      ? "border border-forest-deep bg-forest-deep text-cream"
+                      : "border border-border bg-card text-foreground hover:border-foreground hover:bg-sand"
                   )}
                   aria-pressed={isActive}
                 >
@@ -178,7 +191,7 @@ export function SearchDrawer() {
                   key={term}
                   type="button"
                   onClick={() => setSearchQuery(term)}
-                  className="rounded-full bg-cream px-2.5 py-1 text-xs font-medium text-foreground underline decoration-border underline-offset-4 transition-colors hover:bg-sand hover:decoration-terracotta"
+                  className="rounded-none bg-cream px-2.5 py-1 text-xs font-medium text-foreground underline decoration-border underline-offset-4 transition-colors hover:bg-sand hover:decoration-terracotta"
                 >
                   {term}
                 </button>
@@ -212,10 +225,14 @@ export function SearchDrawer() {
           {/* Results Grid */}
           <div className="mt-3 max-h-[48vh] overflow-y-auto pr-1">
             {filteredProducts.length === 0 ? (
-              <div className="flex flex-col items-center justify-center rounded-3xl bg-cream px-6 py-12 text-center">
+              <div className="flex flex-col items-center justify-center rounded-none border border-dashed border-border bg-cream px-6 py-12 text-center">
                 <Search className="mb-3 h-7 w-7 text-muted-foreground/60" />
                 <p className="text-sm font-medium text-foreground">
-                  {copy.search.noResults}
+                  {selectedCategory === "kemeja"
+                    ? language === "id"
+                      ? "Kategori Kemeja sedang diperbarui online — cek stok terbaru di 3 cabang Malang atau chat admin."
+                      : "Shirts category is being updated online — check latest stock at our 3 Malang branches or chat admin."
+                    : copy.search.noResults}
                 </p>
               </div>
             ) : (
@@ -231,9 +248,9 @@ export function SearchDrawer() {
                           openQuickView(product);
                           handleClose();
                         }}
-                        className="group flex w-full items-center gap-3.5 rounded-2xl border border-border bg-cream/60 p-2.5 text-left transition-all hover:border-forest/40 hover:bg-sand/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                        className="group flex w-full items-center gap-3.5 rounded-none border border-border bg-cream/60 p-2.5 text-left transition-all hover:border-foreground hover:bg-sand/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                       >
-                        <div className="h-16 w-16 shrink-0 overflow-hidden rounded-xl border border-border/60">
+                        <div className="h-16 w-16 shrink-0 overflow-hidden rounded-none border border-border/60">
                           <PlaceholderVisual
                             silhouette={product.silhouette}
                             bgFrom={leadSwatch.bgFrom}

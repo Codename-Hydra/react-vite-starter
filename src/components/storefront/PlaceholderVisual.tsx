@@ -121,7 +121,7 @@ function SilhouetteArtwork({
           {/* Sleeve strap details */}
           <path d="M32 108 L49 113" strokeOpacity="0.55" strokeWidth="1.6" />
           <path d="M168 108 L151 113" strokeOpacity="0.55" strokeWidth="1.6" />
-          {/* Weatherproof seam yoke */}
+          {/* Panel seam yoke */}
           <path d="M58 64 Q100 72 142 64" strokeDasharray="3 3" strokeOpacity="0.5" strokeWidth="1.3" />
         </g>
       );
