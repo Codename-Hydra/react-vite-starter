@@ -7,23 +7,34 @@ import { useStore } from "@/context/StoreContext";
 import { PlaceholderVisual } from "@/components/storefront/PlaceholderVisual";
 
 const ROTATION_MS = 12000;
+const SHOW_AFTER_SCROLL_Y = 380;
 
 export function SocialProofToast() {
   const { language, openQuickView } = useStore();
   const copy = UI_COPY[language];
 
   const [isDismissed, setIsDismissed] = useState(false);
+  const [hasScrolledPastHero, setHasScrolledPastHero] = useState(false);
   const [index, setIndex] = useState(0);
 
   useEffect(() => {
-    if (isDismissed || SOCIAL_PROOF_ENTRIES.length <= 1) return;
+    const onScroll = () => {
+      setHasScrolledPastHero(window.scrollY > SHOW_AFTER_SCROLL_Y);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    if (isDismissed || !hasScrolledPastHero || SOCIAL_PROOF_ENTRIES.length <= 1) return;
     const id = window.setInterval(() => {
       setIndex((prev) => (prev + 1) % SOCIAL_PROOF_ENTRIES.length);
     }, ROTATION_MS);
     return () => window.clearInterval(id);
-  }, [isDismissed]);
+  }, [isDismissed, hasScrolledPastHero]);
 
-  if (isDismissed) return null;
+  if (isDismissed || !hasScrolledPastHero) return null;
 
   const entry = SOCIAL_PROOF_ENTRIES[index] ?? SOCIAL_PROOF_ENTRIES[0];
   if (!entry) return null;
@@ -36,12 +47,12 @@ export function SocialProofToast() {
   return (
     <aside
       aria-live="polite"
-      className="fixed bottom-5 left-5 z-30 hidden w-[320px] items-center gap-3 rounded-2xl border border-border bg-card/95 p-3 shadow-lg backdrop-blur-md sm:flex"
+      className="fixed bottom-5 left-5 z-30 hidden w-[320px] items-center gap-3 border border-border bg-card/95 p-3 shadow-lg backdrop-blur-md sm:flex"
     >
       <button
         type="button"
         onClick={() => openQuickView(product)}
-        className="h-14 w-14 shrink-0 overflow-hidden rounded-xl border border-border/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        className="h-14 w-14 shrink-0 overflow-hidden border border-border/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         aria-label={`${copy.toast.socialProofView}: ${product.name}`}
       >
         <PlaceholderVisual
@@ -64,7 +75,7 @@ export function SocialProofToast() {
         <button
           type="button"
           onClick={() => openQuickView(product)}
-          className="mt-0.5 block max-w-full truncate text-left font-display text-xs font-bold text-foreground underline-offset-2 hover:text-forest hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="mt-0.5 block max-w-full truncate text-left font-display text-xs font-bold text-foreground underline-offset-2 hover:text-terracotta hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           {product.name}
         </button>
@@ -77,7 +88,7 @@ export function SocialProofToast() {
         type="button"
         onClick={() => setIsDismissed(true)}
         aria-label="Dismiss recent purchase notification"
-        className="absolute right-2.5 top-2.5 flex h-6 w-6 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-sand hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        className="absolute right-2.5 top-2.5 flex h-6 w-6 items-center justify-center text-muted-foreground transition-colors hover:bg-sand hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       >
         <X className="h-3.5 w-3.5" />
       </button>

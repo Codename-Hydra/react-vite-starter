@@ -15,7 +15,7 @@ function BrandMark() {
       height="24"
       viewBox="0 0 24 24"
       fill="none"
-      className="shrink-0 text-forest-deep"
+      className="shrink-0 text-cream"
       aria-hidden="true"
     >
       <rect
@@ -23,7 +23,6 @@ function BrandMark() {
         y="1.5"
         width="21"
         height="21"
-        rx="6"
         stroke="currentColor"
         strokeWidth="1.75"
       />
@@ -145,13 +144,13 @@ export function SiteHeader() {
     <>
       <header
         className={cn(
-          "sticky top-0 z-40 h-[72px] w-full transition-all duration-300",
+          "sticky top-0 z-40 h-[64px] w-full border-b border-cream/10 transition-all duration-300",
           isScrolled
-            ? "border-b border-border bg-cream/95 shadow-sm backdrop-blur"
-            : "bg-cream"
+            ? "bg-forest-deep/95 shadow-md backdrop-blur"
+            : "bg-forest-deep"
         )}
       >
-        <div className="mx-auto flex h-full max-w-7xl items-center justify-between gap-4 px-5 sm:px-6 lg:px-8">
+        <div className="mx-auto flex h-full max-w-[1360px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
           {/* Left: Brand Logo */}
           <a
             href="#main-content"
@@ -159,11 +158,11 @@ export function SiteHeader() {
               event.preventDefault();
               handleSectionLink("top");
             }}
-            className="inline-flex shrink-0 items-center gap-2.5 rounded-full py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="inline-flex shrink-0 items-center gap-2.5 py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             aria-label={`${BRAND_CONFIG.name} home`}
           >
             <BrandMark />
-            <span className="font-display text-lg font-extrabold tracking-tight text-forest-deep">
+            <span className="font-display text-lg font-extrabold uppercase tracking-[0.06em] text-cream">
               {BRAND_CONFIG.name}
             </span>
           </a>
@@ -179,7 +178,7 @@ export function SiteHeader() {
                 event.preventDefault();
                 handleSectionLink("top");
               }}
-              className="rounded-full px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-sand/80"
+              className="px-3.5 py-2 text-xs font-bold uppercase tracking-[0.08em] text-cream/85 transition-colors hover:text-cream"
             >
               {homeLabel}
             </a>
@@ -197,14 +196,14 @@ export function SiteHeader() {
                 aria-expanded={isMegaOpen}
                 aria-haspopup="true"
                 className={cn(
-                  "inline-flex items-center gap-1 rounded-full px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-sand/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-                  isMegaOpen && "bg-sand/80"
+                  "inline-flex items-center gap-1 px-3.5 py-2 text-xs font-bold uppercase tracking-[0.08em] text-cream/85 transition-colors hover:text-cream focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                  isMegaOpen && "text-cream"
                 )}
               >
                 <span>{shopLabel}</span>
                 <ChevronDown
                   className={cn(
-                    "h-3.5 w-3.5 text-muted-foreground transition-transform duration-200",
+                    "h-3.5 w-3.5 text-cream/65 transition-transform duration-200",
                     isMegaOpen && "rotate-180"
                   )}
                 />
@@ -212,7 +211,7 @@ export function SiteHeader() {
 
               {isMegaOpen ? (
                 <div className="absolute left-1/2 top-full z-50 w-[760px] -translate-x-1/2 pt-3">
-                  <div className="rounded-3xl border border-border bg-card p-6 shadow-xl">
+                  <div className="border border-border bg-card p-6 text-foreground shadow-xl">
                     <div className="grid grid-cols-5 gap-6">
                       {MEGA_MENU_GROUPS.map((group) => (
                         <div key={group.category} className="space-y-3">
@@ -264,10 +263,10 @@ export function SiteHeader() {
                 event.preventDefault();
                 handleSectionLink("flash-sale");
               }}
-              className="inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-sand/80"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold uppercase tracking-[0.08em] text-terracotta transition-colors hover:text-cream"
             >
               <span
-                className="h-1.5 w-1.5 rounded-full bg-terracotta"
+                className="h-1.5 w-1.5 bg-terracotta"
                 aria-hidden="true"
               />
               <span>{copy.nav.flashSale}</span>
@@ -279,7 +278,7 @@ export function SiteHeader() {
                 event.preventDefault();
                 handleSectionLink("new-in");
               }}
-              className="rounded-full px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-sand/80"
+              className="px-3.5 py-2 text-xs font-bold uppercase tracking-[0.08em] text-cream/85 transition-colors hover:text-cream"
             >
               {copy.nav.newIn}
             </a>
@@ -290,7 +289,7 @@ export function SiteHeader() {
                 event.preventDefault();
                 handleSectionLink("best-sellers");
               }}
-              className="rounded-full px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-sand/80"
+              className="px-3.5 py-2 text-xs font-bold uppercase tracking-[0.08em] text-cream/85 transition-colors hover:text-cream"
             >
               {bestSellersLabel}
             </a>
@@ -300,7 +299,7 @@ export function SiteHeader() {
           <div className="flex items-center gap-2 sm:gap-2.5">
             {/* Language Pill Switcher (Desktop) */}
             <div
-              className="hidden items-center rounded-full border border-border bg-sand/70 p-0.5 lg:flex"
+              className="hidden items-center border border-cream/25 bg-forest p-0.5 lg:flex"
               role="group"
               aria-label="Language switcher"
             >
@@ -308,10 +307,10 @@ export function SiteHeader() {
                 type="button"
                 onClick={() => setLanguage("id")}
                 className={cn(
-                  "rounded-full px-2.5 py-1 text-[11px] font-bold tracking-wide transition-colors",
+                  "px-2.5 py-1 text-[11px] font-bold tracking-wide transition-colors",
                   language === "id"
-                    ? "bg-forest-deep text-cream"
-                    : "text-muted-foreground hover:text-foreground"
+                    ? "bg-terracotta text-cream"
+                    : "text-cream/70 hover:text-cream"
                 )}
                 aria-pressed={language === "id"}
               >
@@ -321,10 +320,10 @@ export function SiteHeader() {
                 type="button"
                 onClick={() => setLanguage("en")}
                 className={cn(
-                  "rounded-full px-2.5 py-1 text-[11px] font-bold tracking-wide transition-colors",
+                  "px-2.5 py-1 text-[11px] font-bold tracking-wide transition-colors",
                   language === "en"
-                    ? "bg-forest-deep text-cream"
-                    : "text-muted-foreground hover:text-foreground"
+                    ? "bg-terracotta text-cream"
+                    : "text-cream/70 hover:text-cream"
                 )}
                 aria-pressed={language === "en"}
               >
@@ -337,7 +336,7 @@ export function SiteHeader() {
               type="button"
               onClick={() => setIsSearchOpen(true)}
               aria-label={copy.nav.openSearch}
-              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-border bg-card text-foreground transition-colors hover:bg-sand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="inline-flex h-9 w-9 items-center justify-center border border-cream/25 bg-transparent text-cream transition-colors hover:border-terracotta hover:bg-terracotta focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               <Search className="h-4 w-4" />
             </button>
@@ -347,11 +346,11 @@ export function SiteHeader() {
               type="button"
               onClick={openCart}
               aria-label={`${copy.nav.openCart} (${itemCount})`}
-              className="relative inline-flex h-9 w-9 items-center justify-center rounded-full border border-border bg-card text-foreground transition-colors hover:bg-sand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="relative inline-flex h-9 w-9 items-center justify-center border border-cream/25 bg-transparent text-cream transition-colors hover:border-terracotta hover:bg-terracotta focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               <ShoppingBag className="h-4 w-4" />
               {itemCount > 0 ? (
-                <span className="absolute -right-1 -top-1 inline-flex min-w-[18px] items-center justify-center rounded-full bg-terracotta px-1 py-0.5 text-[10px] font-bold leading-none text-cream shadow-sm">
+                <span className="absolute -right-1.5 -top-1.5 inline-flex min-w-[18px] items-center justify-center bg-terracotta px-1 py-0.5 text-[10px] font-bold leading-none text-cream">
                   {itemCount > 99 ? "99+" : itemCount}
                 </span>
               ) : null}
@@ -363,7 +362,7 @@ export function SiteHeader() {
               onClick={() => setIsMobileMenuOpen(true)}
               aria-label={copy.nav.openMenu}
               aria-expanded={isMobileMenuOpen}
-              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-foreground/70 bg-transparent text-foreground transition-colors hover:bg-sand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring lg:hidden"
+              className="inline-flex h-9 w-9 items-center justify-center border border-cream/40 bg-transparent text-cream transition-colors hover:border-terracotta hover:bg-terracotta focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring lg:hidden"
             >
               <Menu className="h-4 w-4" />
             </button>

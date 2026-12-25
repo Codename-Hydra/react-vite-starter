@@ -69,9 +69,9 @@ export function ProductCard({ product, compact = false }: ProductCardProps) {
   if (!activeColorway) return null;
 
   return (
-    <article className="group flex h-full flex-col rounded-3xl border border-border/70 bg-card p-3 transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
+    <article className="group flex h-full flex-col border border-border bg-card p-2.5 transition-all duration-300 hover:border-foreground">
       {/* Visual container */}
-      <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl">
+      <div className="relative aspect-[4/5] w-full overflow-hidden bg-muted">
         <button
           type="button"
           onClick={() => openQuickView(product)}
@@ -92,11 +92,11 @@ export function ProductCard({ product, compact = false }: ProductCardProps) {
         {primaryBadge ? (
           <span
             className={cn(
-              "pointer-events-none absolute left-2.5 top-2.5 rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.12em] shadow-sm",
+              "pointer-events-none absolute left-2 top-2 px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.12em]",
               primaryBadge === "NEW"
                 ? "bg-forest-deep text-cream"
                 : primaryBadge === "BEST SELLER"
-                  ? "bg-cream/95 text-foreground backdrop-blur-sm"
+                  ? "bg-cream text-foreground border border-border"
                   : "bg-olive text-cream"
             )}
           >
@@ -106,7 +106,7 @@ export function ProductCard({ product, compact = false }: ProductCardProps) {
 
         {/* Top-right discount pill */}
         {computedDiscount > 0 ? (
-          <span className="pointer-events-none absolute right-2.5 top-2.5 rounded-full bg-terracotta px-2.5 py-1 text-[10px] font-bold tabular-nums tracking-wide text-cream shadow-sm">
+          <span className="pointer-events-none absolute right-2 top-2 bg-terracotta px-2 py-0.5 text-[10px] font-bold tabular-nums tracking-wide text-cream">
             {`-${computedDiscount}%`}
           </span>
         ) : null}
