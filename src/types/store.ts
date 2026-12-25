@@ -9,6 +9,7 @@ export interface ProductColorway {
   bgFrom: string;
   bgTo: string;
   ink: string;
+  imageUrl?: string | undefined;
 }
 
 export interface Product {
@@ -88,6 +89,7 @@ export interface CategoryTile {
   silhouette: VisualSilhouette;
   bgFrom: string;
   bgTo: string;
+  imageUrl?: string | undefined;
 }
 
 export interface SocialProofEntry {

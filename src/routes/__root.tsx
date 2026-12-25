@@ -81,17 +81,17 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "ARAH KOTA — Everyday Streetwear & Footwear" },
+      { title: "inspired27 — Streetwear & Daily Essentials" },
       {
         name: "description",
         content:
-          "Everyday Indonesian streetwear and footwear crafted for city movement. Explore drops, flash sales, and signature silhouettes.",
+          "Inspired27 official storefront — oversize tees, jackets, bottoms, bags, and limited flash sale drops.",
       },
-      { property: "og:title", content: "ARAH KOTA — Everyday Streetwear & Footwear" },
+      { property: "og:title", content: "inspired27 — Streetwear & Daily Essentials" },
       {
         property: "og:description",
         content:
-          "Warm editorial storefront built for seamless city mobility — streetwear, bags, accessories, and everyday sneakers.",
+          "Shop Inspired27 flash sale up to 65% off, new arrivals, and best-selling streetwear essentials.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

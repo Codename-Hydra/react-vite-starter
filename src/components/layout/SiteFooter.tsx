@@ -47,8 +47,8 @@ export function SiteFooter() {
     toast(label, {
       description:
         language === "id"
-          ? "Halaman informasi demo untuk pratinjau ARAH KOTA."
-          : "Demo placeholder link for the ARAH KOTA storefront preview.",
+          ? "Halaman informasi demo untuk pratinjau inspired27."
+          : "Demo placeholder link for the inspired27 storefront preview.",
     });
   };
 

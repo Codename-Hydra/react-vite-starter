@@ -16,7 +16,7 @@ export function CampaignBanner() {
   const { language, openQuickView, setActiveCategory } = useStore();
   const copy = UI_COPY[language];
 
-  const flagshipJacket = getProductById("ak-tp-04");
+  const flagshipJacket = getProductById("ins-jk-01");
   const flagshipColorway = flagshipJacket?.colorways[0];
 
   const handleExploreCapsule = () => {
@@ -40,8 +40,8 @@ export function CampaignBanner() {
                 <span>{copy.campaign.eyebrow}</span>
               </div>
 
-              <h2 className="mt-5 font-display text-3xl font-extrabold leading-[1.05] tracking-tight text-cream sm:text-5xl">
-                Weatherproof Outer Shell Capsule
+              <h2 className="mt-5 font-display text-3xl font-extrabold uppercase leading-[1.02] tracking-tight text-cream sm:text-5xl">
+                RAIN JACKET
               </h2>
 
               <svg
@@ -125,9 +125,9 @@ export function CampaignBanner() {
                     silhouette={flagshipJacket?.silhouette ?? "jacket"}
                     bgFrom={flagshipColorway?.bgFrom ?? "#f2dfd4"}
                     bgTo={flagshipColorway?.bgTo ?? "#dfb8a2"}
-                    ink={flagshipColorway?.ink ?? "#3a1e13"}
-                    imageUrl={flagshipJacket?.imageUrl}
-                    label={flagshipJacket?.name ?? "Riau Ripstop Field Jacket"}
+                    ink={flagshipColorway?.ink ?? "#101010"}
+                    imageUrl="https://inspired27.com/cdn/shop/files/RAIN_JACKET.jpg?v=1778427218&width=900"
+                    label="RAIN JACKET"
                   />
                 </div>
 

@@ -19,11 +19,11 @@ import { useStore } from "@/context/StoreContext";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "ARAH KOTA — Everyday Streetwear & Footwear" },
+      { title: "inspired27 — Streetwear & Daily Essentials" },
       {
         name: "description",
         content:
-          "Everyday Indonesian streetwear and footwear crafted for city movement. Explore drops, flash sales, and signature silhouettes.",
+          "Shop Inspired27 flash sale up to 65% off, oversize tees, jackets, bottoms, and bags.",
       },
     ],
   }),

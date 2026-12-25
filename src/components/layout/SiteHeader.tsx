@@ -10,31 +10,11 @@ import { Button } from "@/components/ui/button";
 
 function BrandMark() {
   return (
-    <svg
-      width="24"
-      height="24"
-      viewBox="0 0 24 24"
-      fill="none"
-      className="shrink-0 text-cream"
-      aria-hidden="true"
-    >
-      <rect
-        x="1.5"
-        y="1.5"
-        width="21"
-        height="21"
-        stroke="currentColor"
-        strokeWidth="1.75"
-      />
-      <path
-        d="M7 16.5L12 6.5L17 16.5"
-        stroke="currentColor"
-        strokeWidth="1.9"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <circle cx="12" cy="14.5" r="2" fill="var(--terracotta)" />
-    </svg>
+    <img
+      src={BRAND_CONFIG.logoUrl}
+      alt={BRAND_CONFIG.name}
+      className="h-7 w-auto object-contain"
+    />
   );
 }
 
@@ -162,9 +142,6 @@ export function SiteHeader() {
             aria-label={`${BRAND_CONFIG.name} home`}
           >
             <BrandMark />
-            <span className="font-display text-lg font-extrabold uppercase tracking-[0.06em] text-cream">
-              {BRAND_CONFIG.name}
-            </span>
           </a>
 
           {/* Center: Desktop Navigation */}

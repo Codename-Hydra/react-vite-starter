@@ -158,8 +158,8 @@ export const UI_COPY: Record<Language, UiCopy> = {
     },
     flashSale: {
       eyebrow: "Limited Window",
-      title: "City Flash Sale",
-      subtitle: "Small-batch Bandung staples marked down for today's rotation.",
+      title: "FLASH SALE!!!",
+      subtitle: "Small-batch Malang staples marked down for today's rotation.",
       endsIn: "Ends in",
       hours: "HRS",
       minutes: "MIN",
@@ -174,7 +174,7 @@ export const UI_COPY: Record<Language, UiCopy> = {
     },
     newIn: {
       eyebrow: "Fresh From The Workshop",
-      title: "New In & Catalog",
+      title: "NEW-IN",
       subtitle: "Explore every piece currently in rotation, crafted with durable tropical-ready fabrics.",
       allFilter: "All Pieces",
       emptyState: "No pieces match your current filter.",
@@ -186,30 +186,30 @@ export const UI_COPY: Record<Language, UiCopy> = {
     categories: {
       eyebrow: "Shop By Discipline",
       title: "Built For Movement",
-      subtitle: "Start from the ground up with everyday silhouettes tested on Bandung streets.",
+      subtitle: "Start from the ground up with everyday silhouettes tested on Malang streets.",
       exploreCta: "Explore",
     },
     bestSeller: {
       eyebrow: "Community Favorites",
-      title: "Most Worn Rotation",
+      title: "BEST-SELLER",
       subtitle: "Consistently restocked essentials rated highest by daily commuters.",
       reviewsLabel: "reviews",
       addToBag: "Add to Bag",
     },
     campaign: {
-      eyebrow: "Atelier Note · Bandung 40142",
+      eyebrow: "Atelier Note · Malang 65141",
       title: "Designed Slowly, Worn Daily Across Every Street",
-      body: "From unbleached local canvas mills to small-batch vulcanizing presses, every ARAH KOTA garment is built to soften with wear instead of wearing out.",
+      body: "From unbleached local canvas mills to small-batch vulcanizing presses, every inspired27 garment is built to soften with wear instead of wearing out.",
       primaryCta: "Shop Collection",
       secondaryCta: "View New Drops",
       stats: [
-        { value: "100%", label: "Bandung Small-Batch" },
+        { value: "100%", label: "Malang Small-Batch" },
         { value: "260gsm", label: "Core Jersey Weight" },
         { value: "30 Days", label: "Free Size Exchange" },
       ],
     },
     search: {
-      title: "Search ARAH KOTA",
+      title: "Search inspired27",
       placeholder: "Try 'canvas', 'hoodie', 'sling', or 'cap'...",
       popularLabel: "Popular searches",
       noResults: "No matching items found. Try another keyword.",
@@ -246,10 +246,10 @@ export const UI_COPY: Record<Language, UiCopy> = {
     },
     footer: {
       aboutBlurb:
-        "Independent Indonesian streetwear and vulcanized footwear label founded in Bandung. Honest materials, relaxed proportions, everyday durability.",
+        "Independent Indonesian streetwear and vulcanized footwear label founded in Malang. Honest materials, relaxed proportions, everyday durability.",
       shopHeading: "Catalog",
       infoHeading: "Customer Care",
-      studioHeading: "Bandung Studio",
+      studioHeading: "Malang Flagship",
       infoLinks: [
         "Sizing & Fit Guide",
         "Shipping & Returns",
@@ -258,7 +258,7 @@ export const UI_COPY: Record<Language, UiCopy> = {
         "FAQ",
       ],
       rights: "All rights reserved.",
-      originBadge: "Made in Bandung, ID",
+      originBadge: "Malang, East Java · ID",
     },
     newsletter: {
       eyebrow: "Studio Dispatch",
@@ -266,7 +266,7 @@ export const UI_COPY: Record<Language, UiCopy> = {
       subtitle: "No spam — only restock alerts, workshop notes, and seasonal archive previews.",
       placeholder: "you@domain.com",
       cta: "Join List",
-      successMessage: "You are on the list. Watch your inbox for our next Bandung drop.",
+      successMessage: "You are on the list. Watch your inbox for our next Malang drop.",
       errorMessage: "Please enter a valid email address.",
     },
     toast: {
@@ -301,8 +301,8 @@ export const UI_COPY: Record<Language, UiCopy> = {
     },
     flashSale: {
       eyebrow: "Waktu Terbatas",
-      title: "Flash Sale Kota",
-      subtitle: "Koleksi pilihan produksi terbatas Bandung dengan potongan spesial hari ini.",
+      title: "FLASH SALE!!!",
+      subtitle: "Koleksi pilihan produksi terbatas Malang dengan potongan spesial hari ini.",
       endsIn: "Berakhir dalam",
       hours: "JAM",
       minutes: "MNT",
@@ -317,7 +317,7 @@ export const UI_COPY: Record<Language, UiCopy> = {
     },
     newIn: {
       eyebrow: "Baru Dari Workshop",
-      title: "Terbaru & Katalog",
+      title: "NEW-IN",
       subtitle: "Jelajahi seluruh siluet aktif dengan bahan pilihan yang nyaman untuk iklim tropis.",
       allFilter: "Semua Produk",
       emptyState: "Tidak ada produk yang cocok dengan filter ini.",
@@ -329,30 +329,30 @@ export const UI_COPY: Record<Language, UiCopy> = {
     categories: {
       eyebrow: "Belanja Per Kategori",
       title: "Dirancang Untuk Bergerak",
-      subtitle: "Mulai dari langkah kaki hingga perlengkapan harian yang teruji di jalanan Bandung.",
+      subtitle: "Mulai dari langkah kaki hingga perlengkapan harian yang teruji di jalanan Malang.",
       exploreCta: "Jelajahi",
     },
     bestSeller: {
       eyebrow: "Favorit Komunitas",
-      title: "Paling Sering Dipakai",
+      title: "BEST-SELLER",
       subtitle: "Produk andalan yang selalu di-restock dengan ulasan tertinggi dari pelanggan.",
       reviewsLabel: "ulasan",
       addToBag: "Tambah ke Tas",
     },
     campaign: {
-      eyebrow: "Catatan Atelier · Bandung 40142",
+      eyebrow: "Catatan Atelier · Malang 65141",
       title: "Dirancang Perlahan, Dipakai Setiap Hari",
-      body: "Dari kanvas katun lokal hingga proses vulkanisir batch kecil, setiap karya ARAH KOTA dibuat makin nyaman seiring pemakaian.",
+      body: "Dari kanvas katun lokal hingga proses vulkanisir batch kecil, setiap karya inspired27 dibuat makin nyaman seiring pemakaian.",
       primaryCta: "Belanja Koleksi",
       secondaryCta: "Lihat Rilisan Baru",
       stats: [
-        { value: "100%", label: "Batch Kecil Bandung" },
+        { value: "100%", label: "Batch Kecil Malang" },
         { value: "260gsm", label: "Ketebalan Kaos Inti" },
         { value: "30 Hari", label: "Gratis Tukar Ukuran" },
       ],
     },
     search: {
-      title: "Cari di ARAH KOTA",
+      title: "Cari di inspired27",
       placeholder: "Coba 'kanvas', 'hoodie', 'sling', atau 'topi'...",
       popularLabel: "Pencarian populer",
       noResults: "Produk tidak ditemukan. Coba kata kunci lain.",
@@ -389,10 +389,10 @@ export const UI_COPY: Record<Language, UiCopy> = {
     },
     footer: {
       aboutBlurb:
-        "Label streetwear dan sepatu vulkanisir independen asal Bandung. Material jujur, potongan santai, tahan dipakai setiap hari.",
+        "Label streetwear dan sepatu vulkanisir independen asal Malang. Material jujur, potongan santai, tahan dipakai setiap hari.",
       shopHeading: "Katalog",
       infoHeading: "Layanan",
-      studioHeading: "Studio Bandung",
+      studioHeading: "Malang Flagship",
       infoLinks: [
         "Panduan Ukuran",
         "Pengiriman & Retur",
@@ -401,7 +401,7 @@ export const UI_COPY: Record<Language, UiCopy> = {
         "Tanya Jawab",
       ],
       rights: "Seluruh hak cipta dilindungi.",
-      originBadge: "Buatan Bandung, ID",
+      originBadge: "Malang, East Java · ID",
     },
     newsletter: {
       eyebrow: "Kabar Studio",
@@ -409,7 +409,7 @@ export const UI_COPY: Record<Language, UiCopy> = {
       subtitle: "Tanpa spam — hanya info restock, cerita workshop, dan pratinjau arsip musiman.",
       placeholder: "nama@email.com",
       cta: "Daftar",
-      successMessage: "Terima kasih! Email Anda terdaftar untuk info rilisan Bandung berikutnya.",
+      successMessage: "Terima kasih! Email Anda terdaftar untuk info rilisan Malang berikutnya.",
       errorMessage: "Masukkan alamat email yang valid.",
     },
     toast: {

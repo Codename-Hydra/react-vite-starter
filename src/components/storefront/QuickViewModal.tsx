@@ -105,7 +105,7 @@ export function QuickViewModal() {
             bgTo={activeColorway.bgTo}
             ink={activeColorway.ink}
             label={activeColorway.name}
-            imageUrl={quickViewProduct.imageUrl}
+            imageUrl={activeColorway.imageUrl ?? quickViewProduct.imageUrl}
             className="h-full min-h-[290px] md:min-h-[520px]"
           />
 

@@ -43,6 +43,7 @@ export function CategoryShowcase() {
                   bgFrom={tile.bgFrom}
                   bgTo={tile.bgTo}
                   ink="#142d1b"
+                  imageUrl={tile.imageUrl}
                   className="transition-transform duration-500 group-hover:scale-105"
                 />
                 {/* Subtle dark scrim for crisp cream text legibility */}

@@ -83,7 +83,7 @@ export function ProductCard({ product, compact = false }: ProductCardProps) {
             bgFrom={activeColorway.bgFrom}
             bgTo={activeColorway.bgTo}
             ink={activeColorway.ink}
-            imageUrl={product.imageUrl}
+            imageUrl={activeColorway.imageUrl ?? product.imageUrl}
             className="transition-transform duration-500 group-hover:scale-[1.03]"
           />
         </button>

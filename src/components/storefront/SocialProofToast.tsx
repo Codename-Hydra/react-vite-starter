@@ -60,7 +60,7 @@ export function SocialProofToast() {
           bgFrom={colorway.bgFrom}
           bgTo={colorway.bgTo}
           ink={colorway.ink}
-          imageUrl={product.imageUrl}
+          imageUrl={colorway.imageUrl ?? product.imageUrl}
         />
       </button>
 

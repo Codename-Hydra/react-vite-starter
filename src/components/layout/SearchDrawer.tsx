@@ -239,7 +239,7 @@ export function SearchDrawer() {
                             bgFrom={leadSwatch.bgFrom}
                             bgTo={leadSwatch.bgTo}
                             ink={leadSwatch.ink}
-                            imageUrl={product.imageUrl}
+                            imageUrl={leadSwatch.imageUrl ?? product.imageUrl}
                           />
                         </div>
                         <div className="min-w-0 flex-1">

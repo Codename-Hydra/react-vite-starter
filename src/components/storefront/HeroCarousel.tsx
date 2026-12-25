@@ -243,7 +243,7 @@ export function HeroCarousel() {
                       bgFrom={featuredColorway.bgFrom}
                       bgTo={featuredColorway.bgTo}
                       ink={featuredColorway.ink}
-                      imageUrl={featuredProduct.imageUrl}
+                      imageUrl={featuredColorway.imageUrl ?? featuredProduct.imageUrl}
                     />
                   </div>
                   <div className="min-w-0 flex-1">
